@@ -572,7 +572,7 @@
           </svg>
         </div>
         <div class="raga-panel" id="ragaPanel">
-          <button class="raga-btn" type="button" onclick="playGuidedRaga()">▶ Play Guided Birthday Raga</button>
+          <button class="raga-btn" id="guidedRagaButton" type="button" onclick="playGuidedRaga()">▶ Play Guided Birthday Raga</button>
           <div class="raga-progress" id="ragaProgress">Follow the glowing string</div>
           <div class="guided-swara-display" id="guidedSwaraDisplay" aria-label="Carnatic swaras">
             <span data-swara="Sa">Sa</span><span data-swara="Ri">Ri</span><span data-swara="Ga">Ga</span>
@@ -614,6 +614,7 @@
     // Warm Plucked Veena-Style Synthesizer
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     let ctx;
+    let guidedRagaPlaying = false;
 
     function pluckNote(freq) {
       if (!ctx) ctx = new AudioCtx();
@@ -688,6 +689,13 @@
     }
 
     function playGuidedRaga() {
+      if (guidedRagaPlaying) return;
+      guidedRagaPlaying = true;
+
+      const button = document.getElementById('guidedRagaButton');
+      button.disabled = true;
+      button.textContent = '♪ Playing Birthday Raga…';
+
       const strings = [...document.querySelectorAll('.string-line')];
       const swaras = [
         { name: 'Sa', freq: 261.63, string: 0 },
@@ -714,6 +722,9 @@
         swaraDisplay.forEach(item => item.classList.remove('active'));
         if (step >= birthday.length) {
           progress.textContent = 'Beautiful! Your birthday melody is complete — Sa Ri Ga Ma Pa Dha Ni 🌸';
+          guidedRagaPlaying = false;
+          button.disabled = false;
+          button.textContent = '▶ Play Guided Birthday Raga Again';
           launchConfetti();
           document.getElementById('wishLotus').classList.add('revealed');
           return;
