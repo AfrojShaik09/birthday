@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday, Laddu! 🎶🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-white: #fffaf4;
+      --soft-pink: #ffe8ef;
+      --blush: #f2b6c3;
+      --rose-gold: #b95f70;
+      --deep-rose: #742f3d;
+      --gold-accent: #caa84e;
+      --veena-wood: #8b4a32;
+      --veena-gold: #e4bf67;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(228, 191, 103, 0.16), transparent 22rem),
+        linear-gradient(135deg, var(--bg-white) 0%, var(--soft-pink) 100%);
+      color: var(--deep-rose);
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      text-align: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* Floating Musical Notes */
+    .floating-notes {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .note {
+      position: absolute;
+      bottom: -50px;
+      color: rgba(212, 140, 150, 0.45);
+      font-size: 1.8rem;
+      animation: floatUp 10s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    /* Header Section */
+    .badge {
+      display: inline-block;
+      background: #ffffff;
+      border: 1.5px solid var(--blush);
+      color: var(--rose-gold);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(255, 182, 193, 0.25);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      color: var(--deep-rose);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #b56576;
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+
+    /* Interactive Veena Card */
+    .veena-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 2px solid #ffffff;
+      border-radius: 28px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 15px 35px rgba(212, 140, 150, 0.2), inset 0 0 0 6px rgba(202, 168, 78, 0.08);
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .veena-card::before,
+    .veena-card::after {
+      content: "♫";
+      position: absolute;
+      top: 1rem;
+      color: var(--veena-gold);
+      font-size: 1.4rem;
+      opacity: 0.7;
+    }
+
+    .veena-card::before { left: 0.65rem; }
+    .veena-card::after { right: 0.65rem; }
+
+    .veena-hint {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--rose-gold);
+      margin-bottom: 1rem;
+    }
+
+    .veena-wrapper {
+      max-width: 560px;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    svg.veena-svg {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 8px 16px rgba(158, 71, 87, 0.15));
+    }
+
+    .string-line {
+      stroke: var(--gold-accent);
+      stroke-width: 2.2;
+      transition: stroke 0.15s, stroke-width 0.15s;
+      cursor: pointer;
+    }
+
+    .string-line:hover, .string-line.plucked {
+      stroke: #ff4d6d;
+      stroke-width: 4;
+    }
+
+    /* Polaroid Photo Gallery */
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 3rem;
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 14px 14px 24px;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(158, 71, 87, 0.12);
+      transition: transform 0.35s ease;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+    .polaroid:nth-child(even) { transform: rotate(2deg); }
+    .polaroid:hover { transform: rotate(0deg) scale(1.04); }
+
+    .polaroid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--soft-pink);
+    }
+
+    .polaroid p {
+      margin-top: 12px;
+      font-weight: 600;
+      color: var(--deep-rose);
+      font-size: 0.95rem;
+    }
+
+    /* Birthday Note Card */
+    .letter-card {
+      background: #ffffff;
+      border: 2px dashed var(--blush);
+      border-radius: 24px;
+      padding: 2.2rem;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+      box-shadow: 0 10px 25px rgba(255, 182, 193, 0.2);
+    }
+
+    .letter-card p {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: #7a3b47;
+    }
+
+    .celebrate-btn {
+      background: linear-gradient(135deg, #ff8fa3, #ffb3c1);
+      color: #ffffff;
+      border: none;
+      padding: 15px 34px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'Quicksand', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 143, 163, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .celebrate-btn:hover {
+      transform: scale(1.06);
+    }
+
+    /* Page Transitions */
+    .page {
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .page.is-hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding:
+          max(1.25rem, env(safe-area-inset-top))
+          max(0.75rem, env(safe-area-inset-right))
+          max(2.5rem, env(safe-area-inset-bottom))
+          max(0.75rem, env(safe-area-inset-left));
+      }
+
+      .container { max-width: 100%; }
+
+      .badge {
+        font-size: 0.72rem;
+        line-height: 1.35;
+        padding: 7px 12px;
+        max-width: 95%;
+      }
+
+      h1 {
+        font-size: clamp(2.25rem, 11vw, 3.2rem);
+        line-height: 1.05;
+      }
+
+      .subtitle {
+        font-size: 0.96rem;
+        margin-bottom: 1.7rem;
+        padding: 0 0.25rem;
+      }
+
+      .veena-card {
+        border-radius: 20px;
+        padding: 1.4rem 0.75rem 1.2rem;
+        margin-bottom: 2rem;
+      }
+
+      .veena-card::before,
+      .veena-card::after {
+        top: 0.65rem;
+        font-size: 1rem;
+      }
+
+      .veena-card::before { left: 0.65rem; }
+      .veena-card::after { right: 0.65rem; }
+      .temple-stage::before,
+      .temple-stage::after { display: none; }
+
+      .veena-hint {
+        max-width: 280px;
+        margin: 0 auto 0.8rem;
+        line-height: 1.45;
+        font-size: 0.82rem;
+      }
+
+      .veena-wrapper { width: 100%; }
+
+      .string-line {
+        stroke-width: 3;
+        touch-action: manipulation;
+      }
+
+      .swara-pills {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(64px, 1fr));
+        gap: 7px;
+        margin: 1rem auto 0;
+        max-width: 360px;
+      }
+
+      .swara-btn {
+        min-height: 44px;
+        padding: 8px 4px;
+        font-size: 0.82rem;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+
+      .swara-btn:last-child {
+        grid-column: 1 / -1;
+        min-height: 48px;
+        font-size: 0.9rem;
+      }
+
+      .section-title {
+        font-size: 1.75rem;
+        margin-bottom: 1.1rem;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+        max-width: 420px;
+        margin: 0 auto 2rem;
+      }
+
+      .polaroid:nth-child(odd),
+      .polaroid:nth-child(even) {
+        transform: none;
+      }
+
+      .polaroid img {
+        height: clamp(220px, 68vw, 340px);
+      }
+
+      .letter-card {
+        border-radius: 20px;
+        padding: 1.5rem 1.1rem;
+        margin-bottom: 1.8rem;
+      }
+
+      .letter-card p {
+        font-size: 0.98rem;
+        line-height: 1.72;
+      }
+
+      .celebrate-btn {
+        width: min(100%, 330px);
+        min-height: 52px;
+        padding: 14px 20px;
+        font-size: 1rem;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .swara-pills {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .swara-btn:last-child {
+        grid-column: 1 / -1;
+      }
+
+      h1 { font-size: 2.15rem; }
+    }
+
+    @media (orientation: landscape) and (max-height: 500px) {
+      body { padding: 1rem; }
+      .veena-card { max-width: 620px; margin-left: auto; margin-right: auto; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .polaroid img { height: 220px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .note { animation: none; }
+      .polaroid, .swara-btn, .celebrate-btn { transition: none; }
+    }
+
+    canvas#confetti {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .performer-stage {
+      position: relative;
+      height: 205px;
+      max-width: 330px;
+      margin: 0 auto 0.7rem;
+      overflow: hidden;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.9) 0 12%, transparent 13%),
+        linear-gradient(145deg, #dcefe9 0%, #fde7b4 48%, #b9dfd5 100%);
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.8);
+    }
+
+    .performer-video {
+      pointer-events: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      border-radius: inherit;
+      background: #cce5df;
+      pointer-events: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .performer-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.18), transparent 42%, rgba(255, 192, 203, 0.08));
+      border-radius: inherit;
+    }
+
+    .intro-screen {
+      position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 55%, rgba(255,239,186,.95), transparent 14rem), linear-gradient(145deg,#fffaf4,#f8dce5);
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+    .intro-screen.opening { opacity: 0; visibility: hidden; }
+    .intro-content { position: relative; z-index: 2; display: grid; justify-items: center; gap: .9rem; padding: 1.5rem; }
+    .lotus-mark {
+      width: 84px; height: 84px; display: grid; place-items: center; border-radius: 50%;
+      border: 1px solid rgba(212,175,55,.55); background: rgba(255,255,255,.72); font-size: 3.2rem;
+      box-shadow: 0 12px 35px rgba(158,71,87,.16); animation: lotusPulse 2.2s ease-in-out infinite;
+    }
+    .intro-content p { font-family: 'Cormorant Garamond',serif; font-size: 1.5rem; }
+    .open-gift-btn, .raga-btn {
+      border: 0; border-radius: 50px; background: linear-gradient(135deg,#caa84e,#edcf78); color: #fff;
+      font-family: 'Quicksand',sans-serif; font-weight: 700; min-height: 48px; padding: 12px 22px;
+      cursor: pointer; box-shadow: 0 10px 24px rgba(202,168,78,.32); touch-action: manipulation;
+    }
+    @keyframes lotusPulse { 50% { transform: scale(1.08) rotate(3deg); } }
+
+    .temple-stage { position: relative; isolation: isolate; }
+    .temple-stage::before, .temple-stage::after {
+      content:""; position:absolute; z-index:-1; top:-35px; width:70px; height:210px;
+      background:linear-gradient(90deg,#b66e47,#edc99e,#9d5a3c); border-radius:12px 12px 24px 24px;
+      border:2px solid rgba(212,175,55,.65); box-shadow:0 10px 18px rgba(116,47,61,.12);
+    }
+    .temple-stage::before { left:-54px; } .temple-stage::after { right:-54px; }
+    .performer-stage { box-shadow:0 15px 35px rgba(116,47,61,.16), inset 0 0 30px rgba(255,255,255,.75), 0 0 0 5px rgba(212,175,55,.12); }
+    .video-nameplate {
+      position:absolute; z-index:4; left:50%; bottom:10px; transform:translateX(-50%); width:max-content;
+      max-width:86%; padding:7px 13px; border-radius:50px; background:rgba(255,250,244,.86);
+      backdrop-filter:blur(6px); color:var(--deep-rose); font-family:'Cormorant Garamond',serif;
+      font-size:1.08rem; font-weight:700; box-shadow:0 6px 16px rgba(116,47,61,.16);
+    }
+
+    .raga-panel {
+      display: none; max-width: 420px; margin: .9rem auto 0; padding: 10px;
+      border-radius: 18px; background: rgba(255,232,239,.85); border:1px solid var(--blush);
+      color:var(--deep-rose); font-weight:700;
+    }
+    .raga-panel.active { display:block; }
+    .raga-progress { color:var(--rose-gold); margin-top:5px; font-size:.86rem; }
+    .guided-swara-display {
+      display:flex; justify-content:center; flex-wrap:wrap; gap:7px; margin-top:9px;
+      color:var(--deep-rose); font-weight:700;
+    }
+    .guided-swara-display span {
+      min-width:38px; padding:6px 7px; border:1px solid var(--blush); border-radius:50px;
+      background:#fff; transition:.25s ease;
+    }
+    .guided-swara-display span.active {
+      background:linear-gradient(135deg,#caa84e,#edcf78); color:#fff;
+      border-color:#caa84e; transform:translateY(-3px) scale(1.08);
+      box-shadow:0 7px 16px rgba(202,168,78,.28);
+    }
+    .string-line.guided {
+      stroke:#ff4d6d; stroke-width:7; filter:drop-shadow(0 0 7px rgba(255,77,109,.8));
+      animation:guidedGlow .8s ease-in-out infinite alternate;
+    }
+    @keyframes guidedGlow { from { opacity:.75; } to { opacity:1; } }
+
+    .particle {
+      position:fixed; z-index:105; pointer-events:none; width:7px; height:7px; border-radius:50%;
+      background:#d4af37; box-shadow:0 0 12px #ffb6c1; animation:particleFly .9s ease-out forwards;
+    }
+    @keyframes particleFly { to { transform:translate(var(--dx),var(--dy)) scale(.1) rotate(180deg); opacity:0; } }
+
+    .wish-lotus { position:relative; display:grid; justify-items:center; min-height:110px; }
+    .lotus-reveal {
+      position:absolute; top:-18px; font-size:3.6rem; opacity:0; transform:scale(.2) translateY(20px);
+      transition:.7s cubic-bezier(.2,.8,.2,1); pointer-events:none;
+    }
+    .wish-lotus.revealed .lotus-reveal { opacity:1; transform:scale(1) translateY(-28px) rotate(8deg); }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+  <div class="floating-notes" id="notesContainer"></div>
+
+  <div class="container page" id="veenaPage">
+    <div class="badge">✨ HAPPY BIRTHDAY TO MY FAVORITE PERSON ✨</div>
+    <!-- EDIT HER NAME BELOW -->
+    <h1>Happy Birthday, Laddu! 🌸</h1>
+    <p class="subtitle">
+      May your life always resonate with grace, joy, and the sweetest ragas—just like the magic you create every time your fingers touch the Veena.
+    </p>
+
+    <!-- Interactive Veena Section -->
+    <div class="veena-card">
+      <div class="temple-stage" id="performerStage">
+        <div class="performer-stage">
+          <video class="performer-video" id="performerVideo" src="photos/gemini_generated_video_e5a2b31a.mp4" muted autoplay playsinline loop preload="auto" draggable="false" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
+          <div class="video-nameplate">Happy Birthday, Laddu 🌸</div>
+        </div>
+
+        <div class="veena-wrapper">
+          <svg class="veena-svg" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
+            <!-- Kudam (Main Resonator) -->
+            <circle cx="115" cy="105" r="58" fill="#9d5a3c" stroke="#6f3828" stroke-width="4"/>
+            <circle cx="115" cy="105" r="44" fill="#c99a5b" stroke="#d4af37" stroke-width="2" stroke-dasharray="5,4"/>
+            <!-- Dandi (Neck) -->
+            <rect x="165" y="88" width="310" height="24" rx="10" fill="#a86a42" stroke="#6f3828" stroke-width="3"/>
+            <!-- Yali (Scroll Head) -->
+            <path d="M475 88 C515 70, 535 120, 495 130 C475 135, 470 112, 485 110" fill="none" stroke="#8b4a32" stroke-width="8" stroke-linecap="round"/>
+            <!-- Secondary Gourd (Sorakkai) -->
+            <circle cx="445" cy="135" r="24" fill="#b66e47" stroke="#6f3828" stroke-width="3"/>
+            <!-- Frets -->
+            <g stroke="#d4af37" stroke-width="2.5">
+              <line x1="200" y1="86" x2="200" y2="114"/>
+              <line x1="235" y1="86" x2="235" y2="114"/>
+              <line x1="270" y1="86" x2="270" y2="114"/>
+              <line x1="305" y1="86" x2="305" y2="114"/>
+              <line x1="340" y1="86" x2="340" y2="114"/>
+              <line x1="375" y1="86" x2="375" y2="114"/>
+              <line x1="410" y1="86" x2="410" y2="114"/>
+            </g>
+            <!-- Interactive Strings -->
+          <text x="188" y="78" fill="#742f3d" font-size="12" font-family="Quicksand">Sa</text>
+          <text x="188" y="125" fill="#742f3d" font-size="12" font-family="Quicksand">Ri</text>
+          <text x="188" y="143" fill="#742f3d" font-size="12" font-family="Quicksand">Ga</text>
+          <text x="188" y="66" fill="#742f3d" font-size="12" font-family="Quicksand">Pa</text>
+          <line class="string-line" data-string-index="0" data-swara="Sa" data-freq="261.63" x1="115" y1="93" x2="475" y2="93" />
+          <line class="string-line" data-string-index="1" data-swara="Ri" data-freq="293.66" x1="115" y1="98" x2="475" y2="98" />
+          <line class="string-line" data-string-index="2" data-swara="Ga" data-freq="329.63" x1="115" y1="103" x2="475" y2="103" />
+          <line class="string-line" data-string-index="3" data-swara="Pa" data-freq="392.00" x1="115" y1="108" x2="475" y2="108" />
+          </svg>
+        </div>
+        <div class="raga-panel" id="ragaPanel">
+          <button class="raga-btn" type="button" onclick="playGuidedRaga()">▶ Play Guided Birthday Raga</button>
+          <div class="raga-progress" id="ragaProgress">Follow the glowing string</div>
+          <div class="guided-swara-display" id="guidedSwaraDisplay" aria-label="Carnatic swaras">
+            <span data-swara="Sa">Sa</span><span data-swara="Ri">Ri</span><span data-swara="Ga">Ga</span>
+            <span data-swara="Ma">Ma</span><span data-swara="Pa">Pa</span><span data-swara="Dha">Dha</span>
+            <span data-swara="Ni">Ni</span><span data-swara="Sȧ">Sȧ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish-lotus" id="wishLotus">
+      <span class="lotus-reveal">🪷</span>
+      <button class="celebrate-btn" onclick="location.href='memory.html'">🎂 Make a Wish & Tap Here!</button>
+    </div>
+  </div>
+
+  <div class="intro-screen" id="introScreen" aria-label="Birthday opening">
+    <div class="intro-content">
+      <div class="lotus-mark">🪷</div>
+      <p>For the one who makes every raga bloom</p>
+      <button class="open-gift-btn" type="button" onclick="openIntro()">Open Your Birthday Melody ✨</button>
+    </div>
+  </div>
+
+  <script>
+    // Floating Music Notes Generator
+    const notesContainer = document.getElementById('notesContainer');
+    const symbols = ['♪', '♫', '♬', '🌸', '✨'];
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement('span');
+      span.className = 'note';
+      span.innerText = symbols[i % symbols.length];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.animationDelay = (Math.random() * 8) + 's';
+      span.style.fontSize = (1.2 + Math.random() * 1.2) + 'rem';
+      notesContainer.appendChild(span);
+    }
+
+    // Warm Plucked Veena-Style Synthesizer
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let ctx;
+
+    function pluckNote(freq) {
+      if (!ctx) ctx = new AudioCtx();
+      const now = ctx.currentTime;
+
+      const fundamental = ctx.createOscillator();
+      const overtone = ctx.createOscillator();
+      const shimmer = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      fundamental.type = 'triangle';
+      overtone.type = 'sine';
+      shimmer.type = 'triangle';
+      fundamental.frequency.setValueAtTime(freq, now);
+      overtone.frequency.setValueAtTime(freq * 2, now);
+      shimmer.frequency.setValueAtTime(freq * 3.01, now);
+      fundamental.detune.setValueAtTime(-4, now);
+      overtone.detune.setValueAtTime(3, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2400, now);
+      filter.frequency.exponentialRampToValueAtTime(850, now + 1.35);
+      filter.Q.value = 1.2;
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.32, now + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.018, now + 0.48);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.05);
+
+      fundamental.connect(filter);
+      overtone.connect(filter);
+      shimmer.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      fundamental.start(now); overtone.start(now); shimmer.start(now);
+      fundamental.stop(now + 2.1); overtone.stop(now + 2.1); shimmer.stop(now + 1.4);
+    }
+
+    document.querySelectorAll('.string-line').forEach(line => {
+      line.addEventListener('click', () => {
+        pluckNote(parseFloat(line.dataset.freq));
+        line.classList.add('plucked');
+        spawnStringParticles(line);
+        setTimeout(() => line.classList.remove('plucked'), 250);
+      });
+    });
+
+    function playBirthdayRaga() {
+      const tune = [
+        [261.63, 0], [261.63, 350], [293.66, 700], [261.63, 1200],
+        [349.23, 1700], [329.63, 2200], [261.63, 3000], [261.63, 3350],
+        [293.66, 3700], [261.63, 4200], [392.00, 4700], [349.23, 5200]
+      ];
+      tune.forEach(([f, delay]) => setTimeout(() => pluckNote(f), delay));
+      launchConfetti();
+    }
+
+    function spawnStringParticles(line) {
+      const rect = line.getBoundingClientRect();
+      for (let i = 0; i < 12; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'particle';
+        particle.style.left = (rect.left + rect.width * (0.25 + Math.random() * 0.5)) + 'px';
+        particle.style.top = (rect.top + rect.height / 2) + 'px';
+        particle.style.setProperty('--dx', (-60 + Math.random() * 120) + 'px');
+        particle.style.setProperty('--dy', (-80 - Math.random() * 70) + 'px');
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 950);
+      }
+    }
+
+    function playGuidedRaga() {
+      const strings = [...document.querySelectorAll('.string-line')];
+      const swaras = [
+        { name: 'Sa', freq: 261.63, string: 0 },
+        { name: 'Ri', freq: 293.66, string: 1 },
+        { name: 'Ga', freq: 329.63, string: 2 },
+        { name: 'Ma', freq: 349.23, string: 1 },
+        { name: 'Pa', freq: 392.00, string: 3 },
+        { name: 'Dha', freq: 440.00, string: 3 },
+        { name: 'Ni', freq: 493.88, string: 2 },
+        { name: 'Sȧ', freq: 523.25, string: 0 }
+      ];
+      const birthday = [
+        'Sa','Sa','Ri','Sa','Ma','Ga',
+        'Sa','Sa','Ri','Sa','Pa','Ma',
+        'Sa','Sa','Sȧ','Pa','Ma','Ga','Ri',
+        'Ni','Ni','Sȧ','Pa','Ma','Ga','Ri','Sa'
+      ];
+      const progress = document.getElementById('ragaProgress');
+      const swaraDisplay = [...document.querySelectorAll('#guidedSwaraDisplay span')];
+      let step = 0;
+
+      function nextStep() {
+        strings.forEach(string => string.classList.remove('guided'));
+        swaraDisplay.forEach(item => item.classList.remove('active'));
+        if (step >= birthday.length) {
+          progress.textContent = 'Beautiful! Your birthday melody is complete — Sa Ri Ga Ma Pa Dha Ni 🌸';
+          launchConfetti();
+          document.getElementById('wishLotus').classList.add('revealed');
+          return;
+        }
+
+        const swara = swaras.find(note => note.name === birthday[step]);
+        const line = strings[swara.string];
+        const swaraLabel = swaraDisplay.find(item => item.dataset.swara === swara.name);
+        if (swaraLabel) swaraLabel.classList.add('active');
+        line.classList.add('guided');
+        progress.textContent = `Swara ${step + 1}/${birthday.length}: ${swara.name}`;
+        pluckNote(swara.freq);
+        spawnStringParticles(line);
+        line.classList.add('plucked');
+        setTimeout(() => line.classList.remove('plucked'), 260);
+        step++;
+        setTimeout(nextStep, 520);
+      }
+
+      launchConfetti();
+      nextStep();
+    }
+
+    function openIntro() {
+      const intro = document.getElementById('introScreen');
+      const ragaPanel = document.getElementById('ragaPanel');
+
+      if (!intro) return;
+      intro.classList.add('opening');
+
+      setTimeout(() => {
+        intro.style.display = 'none';
+        if (ragaPanel) ragaPanel.classList.add('active');
+        launchConfetti();
+      }, 900);
+    }
+
+    const openGiftButton = document.querySelector('.open-gift-btn');
+    if (openGiftButton) {
+      openGiftButton.addEventListener('click', openIntro);
+    }
+
+    // Pink & Gold Confetti
+    const canvas = document.getElementById('confetti');
+    const c = canvas.getContext('2d');
+    let pieces = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function launchConfetti() {
+      const colors = ['#ffb6c1', '#ff8fa3', '#ffffff', '#d4af37', '#ffc2d1'];
+      for (let i = 0; i < 110; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 200,
+          r: 4 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2 + Math.random() * 4,
+          vx: -1.5 + Math.random() * 3
+        });
+      }
+    }
+
+    function updateConfetti() {
+      c.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach((p, idx) => {
+        p.y += p.vy;
+        p.x += p.vx;
+        c.fillStyle = p.color;
+        c.beginPath();
+        c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        c.fill();
+        if (p.y > canvas.height) pieces.splice(idx, 1);
+      });
+      requestAnimationFrame(updateConfetti);
+    }
+    updateConfetti();
+
+    // Autoplay Video Retry
+    const videoElement = document.getElementById('performerVideo');
+    videoElement.addEventListener('error', function() {
+      this.currentTime = 0;
+      this.play();
+    });
+
+    // Keep the cartoon video looping independently of the Veena.
+    const performerVideo = document.getElementById('performerVideo');
+    if (performerVideo) {
+      performerVideo.loop = true;
+      performerVideo.addEventListener('contextmenu', event => event.preventDefault());
+      performerVideo.addEventListener('dragstart', event => event.preventDefault());
+      performerVideo.muted = true;
+      performerVideo.play().catch(() => {
+        document.addEventListener('touchstart', () => performerVideo.play().catch(() => {}), { once: true });
+      });
+    }
+
+    document.addEventListener('contextmenu', event => {
+      if (event.target.closest && event.target.closest('video')) event.preventDefault();
+    });
+
+    // Page Navigation is handled by memory.html links.
+  </script>
+</body>
+</html>
